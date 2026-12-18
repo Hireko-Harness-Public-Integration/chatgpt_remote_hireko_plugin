@@ -19,6 +19,11 @@
         "supportURL": "https://hireko.ai/contact/",
         "privacyPolicyURL": "https://hireko.ai/privacy",
         "termsOfServiceURL": "https://hireko.ai/terms",
+        "defaultPrompt": [
+          "What can Hireko do?",
+          "Draft a screening link for a Data Engineer",
+          "Find my open jobs titled Data Engineer"
+        ],
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
       }
