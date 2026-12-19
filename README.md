@@ -1,49 +1,102 @@
-# Hireko for ChatGPT (remote connector, prod)
+# Hireko for ChatGPT (prod)
 
-This package provides a [plugin manifest](plugin.json), [MCP configuration](mcp.json), and [listing icon](assets/logo.png) for Hireko. ChatGPT connects to Hireko's hosted MCP server, and recruiters sign in through Hireko's own sign-in page. Availability in the public directory depends on marketplace review.
+**“Which of our open jobs need Python?”** Ask ChatGPT to search Hireko, then choose a role to review candidate matches or draft a screening link for a new job.
 
-## What you need
+[**Quick start**](#quick-start) · [Connect by URL](#connect-by-url) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) · [Web guide ↗](https://hireko.ai/integrations/chatgpt)
 
-- Your company's Hireko name (your **tenant**): the `{tenant}` part of `recruiter-{tenant}.hireko.ai`.
-- A Hireko recruiter account in that company.
-- A ChatGPT plan that allows custom connectors (developer mode).
+## Quick start
 
-## Connector URL
+### Install the plugin (recommended)
 
-One URL for every company; you choose your company when you sign in:
+**Already have Hireko in Plugins?** Install it there and sign in with your Hireko recruiter account. Otherwise, choose one of these two ways to add the plugin and its recruiting skill.
 
+**Workspace admins** can [import the GitHub catalog](https://learn.chatgpt.com/docs/enterprise/plugin-management) if your workspace supports it.
+
+1. In **Admin → Plugins → Add → Import marketplace**, paste this repository URL in **Source** and leave **Path** empty.
+
+   ```text
+   https://github.com/Hireko-Harness-Public-Integration/chatgpt_remote_hireko_plugin
+   ```
+
+2. Select **Import marketplace** and authorize GitHub access when prompted. Review **Hireko** (`hireko-chatgpt`) and grant your team access. Members can install it from **Plugins** and sign in on Hireko’s page.
+
+<details>
+<summary>Install from a ZIP if your account allows plugin uploads</summary>
+
+Run both commands in a fresh folder with Git installed. They build a plugin ZIP from the public repository with `plugin.json` at the top level.
+
+```bash
+git clone --depth 1 https://github.com/Hireko-Harness-Public-Integration/chatgpt_remote_hireko_plugin.git hireko-chatgpt &&
+git -C hireko-chatgpt archive --format=zip --output=../hireko-chatgpt.zip HEAD plugin.json mcp.json skills assets README.md listing.md LICENSE NOTICE.md
 ```
+
+In **Plugins → Add ZIP file**, select `hireko-chatgpt.zip`. Workspace admins can use **Admin → Plugins → Add → Upload plugin**. Review the package, install it and sign in with your company and recruiter account. Enter your password only on Hireko’s page.
+
+</details>
+
+### Connect by URL
+
+If your workspace allows custom apps, you can connect to Hireko’s hosted tools without installing the bundled recruiting skill. Choose one setup method.
+
+```text
 https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp
 ```
 
-## Set up
+1. In **Plugins → + → Add custom MCP server**, enter **Hireko** and a short description. Paste the **prod** URL above and select **OAuth**. Leave the client ID and secret empty for automatic registration.
+2. Review the requested access, select **Create as a plugin** and install it. Sign in on Hireko’s page with your company and recruiter account. In a new chat, type `@` and select **Hireko**.
 
-1. In ChatGPT, open the connector settings and add a **custom connector**.
-2. Name it **Hireko** and paste the connector URL above as it is.
-3. Choose **OAuth** as the authentication method. ChatGPT finds Hireko's sign-in by itself; you don't enter a client ID or secret.
-4. ChatGPT opens Hireko's sign-in page. Enter your company's Hireko name, sign in with your recruiter account and confirm.
-5. You're returned to ChatGPT with the connector ready.
+<details>
+<summary>My workspace shows Apps instead of Plugins</summary>
 
-## What the connector can do
+Open **Settings → Apps → Advanced settings** and enable **Developer mode** if your workspace permits it. Return to **Apps → Create app**, enter **Hireko** and the URL above, choose **OAuth** and connect. Sign in only on Hireko’s page, then select Hireko in a new chat.
 
-See [listing.md](listing.md).
+</details>
 
-## Data handling
+### Check the connection
 
-- Your password is entered only on Hireko's own sign-in page, never in ChatGPT.
-- ChatGPT receives your Hireko sign-in token for your company. It expires on its own within about an hour, and ChatGPT renews it through Hireko's sign-in service. To stop access, disconnect the connector in ChatGPT.
-- Only recruiters in your company can connect.
-- Privacy policy: https://hireko.ai/privacy
+Ask “Show our open Hireko jobs that require Python.” A list of jobs or a completed search with no matches confirms the connection.
 
-## License
+## Setup diagrams
 
-MIT. See [LICENSE](LICENSE).
+| 1. Import the Hireko plugin catalog | 2. Sign in on Hireko’s page |
+| --- | --- |
+| [![Import the Hireko plugin catalog](https://hireko.ai/integration-guides/chatgpt.png)](https://hireko.ai/integration-guides/chatgpt.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
 
-## Try Hireko
+*Select a diagram to enlarge it. Both use example data.*
 
-In a host that supports this MCP connection, try either request after setup:
+## Try it
 
-- `What can Hireko do?`
-- `Draft a screening link for a Data Engineer in Hireko.`
+| Task | What to ask in a private chat |
+| --- | --- |
+| Explore | What can Hireko do? |
+| Follow up on a matching job | Show me the candidate match scores for the first job on the list. |
+| Start a draft | Draft a screening link for a Data Engineer in Hireko. Ask me for missing details and stop at the preview. |
 
-Review the draft and explicitly approve it before the host creates the job and link. A server URL connects the tools. Skill availability depends on what your host and installation support.
+**Check the draft** for the company, recruiter email, role, location, dates, time zone and duration. When you explicitly approve it, Hireko creates a job and a screening link.
+
+**Still pending?** Ask “Is that screening link ready?” in the same chat. If a request times out, check the original job in Hireko to avoid creating a duplicate. Share the link yourself once it’s ready.
+
+## Help
+
+- **Missing Plugins or Upload?** Ask your admin to enable Hireko. If the plugin is marked desktop only, open it in ChatGPT desktop.
+- **Session expired or wrong company?** Disconnect Hireko in the app, then reconnect with the right company and recruiter account.
+- **Access denied?** Check your company first. If it’s correct, ask your Hireko administrator to check your recruiter permissions.
+
+## Reference
+
+<details>
+<summary>Permissions, session lifetime and disconnecting</summary>
+
+Hireko uses your recruiter permissions for the company you selected. The app can see the requests and results you exchange, including any candidate data you retrieve. Keep those conversations private.
+
+ChatGPT receives a company-specific access token that expires in about an hour. ChatGPT renews it through Hireko’s sign-in service. Disconnect Hireko in ChatGPT to stop using the connection. Skill availability depends on what your host and installation support.
+
+</details>
+
+[Connector capabilities](listing.md) · [Plugin manifest](plugin.json) · [Server settings](mcp.json) · [Logo](assets/logo.png)
+
+---
+
+[Support](mailto:developer_hireko@hireko.ai) · [Privacy](https://hireko.ai/privacy) · [MIT license](LICENSE)
+
+<sub>Hireko team · Lohith [@lohithrn](https://github.com/lohithrn) · [LinkedIn](https://www.linkedin.com/in/lookforlohith/)</sub>
