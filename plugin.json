@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hireko-chatgpt",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Connect ChatGPT to your company's Hireko jobs and interview links.",
   "author": { "name": "Ashish Palankar", "url": "https://hireko.ai" },
   "homepage": "https://hireko.ai",

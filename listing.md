@@ -1,7 +1,7 @@
 # Hireko: listing
 
 **Name:** Hireko
-**Category:** Productivity (must be one of the directory's categories; it matches `extensions.com.openai.interface.category` in `plugin.json`)
+**Category:** Business & Operations (must be one of the directory's categories; it matches `extensions.com.openai.interface.category` in `plugin.json`)
 **Short description:** Create AI interview links, check interview links, search jobs and draft interview questions in Hireko, as your signed-in recruiter account.
 
 ## Tools
