@@ -21,7 +21,7 @@ One public listing serves both products: "Public plugins are published once to t
 
 ## Blockers to fix before you submit
 
-- [ ] **Domain verification.** `https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/.well-known/openai-apps-challenge` returns 404 today. A custom domain such as `mcp.hireko.ai` is strongly recommended before the first public release. The connector URL becomes part of the published listing, a raw API Gateway ID breaks it if the API is ever recreated, and reviewers and users can see the domain. Changing the URL later means a new package and a new review.
+- [ ] **Domain verification.** Keep the existing shared host, the same one the Claude plugin uses. Add one `GET /.well-known/openai-apps-challenge` route to the existing HTTP API in `HirekoMcpOAuthService`, served by the existing `oauth_server` Lambda, that returns the dashboard token as plain text. That route bypasses the tenant-path check in `lambda_entrypoint.py`. It needs no new API, Lambda, domain or DNS. Verification is per host and ignores paths, so one route covers every Hireko URL on this host. The route is written but not yet deployed (`routes/domain_verification.py`, setting `OPENAI_APPS_CHALLENGE_TOKEN`). Steps: upload the ZIP, copy the token into `z_setup_deploy_prod.sh`, deploy prod, then click Verify. See `HirekoMcpOAuthService/docs/operations.md` → "OpenAI domain verification".
 - [ ] **Tool annotations.** Every tool must set `readOnlyHint`, `openWorldHint` and `destructiveHint` explicitly (`annotations_required`). Suggested values:
 
   | Tool | readOnly | destructive | openWorld |

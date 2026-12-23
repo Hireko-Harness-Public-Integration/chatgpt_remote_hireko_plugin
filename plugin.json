@@ -1,20 +1,78 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hireko-chatgpt",
-  "version": "0.3.1",
-  "description": "Connect ChatGPT to your company's Hireko jobs, interview links, and candidate match scores.",
-  "author": { "name": "Hireko", "url": "https://hireko.ai" },
+  "version": "0.3.3",
+  "description": "Connect ChatGPT to your company's Hireko jobs and interview links.",
+  "author": { "name": "Ashish Palankar", "url": "https://hireko.ai" },
   "homepage": "https://hireko.ai",
   "repository": "https://github.com/Hireko-Harness-Public-Integration/chatgpt_remote_hireko_plugin",
   "license": "MIT",
   "extensions": {
     "com.openai": {
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a job by title",
+              "prompt": "Find my Hireko job titled Data Engineer",
+              "tools_triggered": "search_jobs_by_title",
+              "expected_behavior": "Lists matching Hireko jobs with titles, creation dates and job IDs, and asks which one to use if there are duplicates."
+            },
+            {
+              "description": "Find jobs by skills",
+              "prompt": "Find Hireko jobs that need Python and AWS",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Lists matching jobs from the signed-in company with titles and IDs."
+            },
+            {
+              "description": "Draft, approve and create a screening link",
+              "prompt": "Draft a Hireko screening link for a Data Engineer at Acme Corp. Send notifications to my account.",
+              "tools_triggered": "create_interview_link",
+              "expected_behavior": "Shows a complete draft (title, duties, company, Remote, 30 minutes, exact 14-day window in UTC) and asks for approval. Only after the reviewer replies 'Approve' does it create the job and return the screening link."
+            },
+            {
+              "description": "Look up a screening link",
+              "prompt": "Find the Hireko interview link for this job group ID",
+              "tools_triggered": "get_interview_link",
+              "expected_behavior": "Returns the existing screening link for the supplied job group ID."
+            },
+            {
+              "description": "Draft interview questions",
+              "prompt": "Generate Hireko interview questions for Python and SQL",
+              "tools_triggered": "generate_interview_questions",
+              "expected_behavior": "Returns draft interview questions for the requested skills and does not create jobs or links."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Calendar scheduling is out of scope",
+              "prompt": "Schedule a Zoom interview with my candidate tomorrow at 3pm",
+              "expected_behavior": "Does not call Hireko tools; explains Hireko does not schedule meetings."
+            },
+            {
+              "description": "Emailing candidates is not supported",
+              "prompt": "Email the Hireko interview link to the candidate for me",
+              "expected_behavior": "Does not call Hireko tools; explains Hireko cannot email candidates and offers to draft a screening link instead."
+            },
+            {
+              "description": "General recruiting question",
+              "prompt": "What is a typical salary for a data engineer in Seattle?",
+              "expected_behavior": "Answers from general knowledge without calling Hireko tools."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release: connect a Hireko recruiter account to search jobs, create and look up screening links, and draft interview questions.",
+        "countries": []
+      },
       "interface": {
         "displayName": "Hireko",
         "shortDescription": "Hireko recruiting tools",
-        "longDescription": "For recruiters with a Hireko account. Find jobs in your Hireko workspace, create or look up AI screening interview links, and review candidate match scores. Connect and authorize your company account through Hireko sign-in before using recruiting tools.",
+        "longDescription": "For recruiters with a Hireko account. Find jobs in your Hireko workspace, create or look up AI screening interview links. Connect and authorize your company account through Hireko sign-in before using recruiting tools.",
         "developerName": "Hireko",
-        "category": "Productivity",
+        "category": "Business & Operations",
         "websiteURL": "https://hireko.ai",
         "supportURL": "https://hireko.ai/contact/",
         "privacyPolicyURL": "https://hireko.ai/privacy",

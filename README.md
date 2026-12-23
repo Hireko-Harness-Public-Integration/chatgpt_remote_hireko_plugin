@@ -13,7 +13,7 @@ This package provides a [plugin manifest](plugin.json), [MCP configuration](mcp.
 One URL for every company; you choose your company when you sign in:
 
 ```
-https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp
+https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/restricted/chatgpt/mcp
 ```
 
 ## Set up
